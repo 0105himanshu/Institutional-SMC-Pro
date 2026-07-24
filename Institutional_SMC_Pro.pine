@@ -1,0 +1,49 @@
+//@version=6
+indicator("Institutional SMC Pro", shorttitle="SMC Pro", overlay=true, max_boxes_count=500, max_lines_count=500, max_labels_count=500)
+
+//==================================================
+// VERSION
+//==================================================
+
+const string VERSION = "0.1.0"
+
+//==================================================
+// INPUTS
+//==================================================
+
+string GROUP_GENERAL  = "General"
+string GROUP_STRUCTURE = "Structure"
+
+bool showDebug = input.bool(false, "Debug Mode", group = GROUP_GENERAL)
+
+int swingLength = input.int(5, "Swing Length", minval = 2, group = GROUP_STRUCTURE)
+int internalSwing = input.int(2, "Internal Swing", minval = 1, group = GROUP_STRUCTURE)
+
+bool showSwingLabels = input.bool(true, "Show Swing Labels", group = GROUP_STRUCTURE)
+
+//==================================================
+// COLORS
+//==================================================
+
+color bullColor   = color.rgb(0, 180, 0)
+color bearColor   = color.rgb(220, 40, 40)
+
+color demandColor = color.new(color.green, 80)
+color supplyColor = color.new(color.red, 80)
+
+//==================================================
+// ATR
+//==================================================
+
+float atr = ta.atr(14)
+
+//==================================================
+// TEST OUTPUT
+//==================================================
+
+// Plot ATR so we know the script is running.
+plot(atr, title="ATR", color=color.orange)
+
+//==================================================
+// END OF V0.1
+//==================================================
