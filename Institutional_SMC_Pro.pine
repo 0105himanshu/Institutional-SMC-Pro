@@ -47,3 +47,78 @@ plot(atr, title="ATR", color=color.orange)
 //==================================================
 // END OF V0.1
 //==================================================
+
+//==================================================
+// UTILITY LIBRARY
+// VERSION 0.2
+//==================================================
+
+//-----------------------------
+// Candle Measurements
+//-----------------------------
+
+f_body() =>
+    math.abs(close - open)
+
+f_range() =>
+    high - low
+
+f_upperWick() =>
+    high - math.max(open, close)
+
+f_lowerWick() =>
+    math.min(open, close) - low
+
+//-----------------------------
+// Candle Direction
+//-----------------------------
+
+f_bull() =>
+    close > open
+
+f_bear() =>
+    close < open
+
+f_doji() =>
+    f_body() <= f_range() * 0.10
+
+//-----------------------------
+// Candle Types
+//-----------------------------
+
+f_insideBar() =>
+    high < high[1] and low > low[1]
+
+f_outsideBar() =>
+    high > high[1] and low < low[1]
+
+//-----------------------------
+// ATR
+//-----------------------------
+
+f_atr() =>
+    ta.atr(14)
+
+//-----------------------------
+// Strength
+//-----------------------------
+
+f_strongBull() =>
+    f_bull() and f_body() > f_atr()
+
+f_strongBear() =>
+    f_bear() and f_body() > f_atr()
+
+//-----------------------------
+// Displacement
+//-----------------------------
+
+f_displacement() =>
+    f_body() / f_atr()
+
+//==================================================
+// DEBUG PLOTS
+//==================================================
+
+plot(showDebug ? f_body() : na, title="Body", color=color.blue)
+plot(showDebug ? f_range() : na, title="Range", color=color.gray)
