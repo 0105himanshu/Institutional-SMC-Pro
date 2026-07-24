@@ -122,3 +122,86 @@ f_displacement() =>
 
 plot(showDebug ? f_body() : na, title="Body", color=color.blue)
 plot(showDebug ? f_range() : na, title="Range", color=color.gray)
+
+//==================================================
+// SWING ENGINE
+// VERSION 0.3
+//==================================================
+
+//-----------------------------
+// Swing Type
+//-----------------------------
+
+type Swing
+    float price
+    int   index
+    bool  isHigh
+    bool  broken
+    bool  swept
+
+//-----------------------------
+// Arrays
+//-----------------------------
+
+var swingHighs = array.new<Swing>()
+var swingLows  = array.new<Swing>()
+
+//-----------------------------
+// Detect Confirmed Swings
+//-----------------------------
+
+pivotHigh = ta.pivothigh(high, swingLength, swingLength)
+pivotLow  = ta.pivotlow(low, swingLength, swingLength)
+
+//-----------------------------
+// Store Swing High
+//-----------------------------
+
+if not na(pivotHigh)
+    Swing s = Swing.new(
+         pivotHigh,
+         bar_index - swingLength,
+         true,
+         false,
+         false)
+
+    array.push(swingHighs, s)
+
+//-----------------------------
+// Store Swing Low
+//-----------------------------
+
+if not na(pivotLow)
+
+    Swing s = Swing.new(
+         pivotLow,
+         bar_index - swingLength,
+         false,
+         false,
+         false)
+
+    array.push(swingLows, s)
+
+//-----------------------------
+// Draw Labels
+//-----------------------------
+
+if showSwingLabels and not na(pivotHigh)
+
+    label.new(
+        bar_index - swingLength,
+        pivotHigh,
+        "SH",
+        style = label.style_label_down,
+        color = color.red,
+        textcolor = color.white)
+
+if showSwingLabels and not na(pivotLow)
+
+    label.new(
+        bar_index - swingLength,
+        pivotLow,
+        "SL",
+        style = label.style_label_up,
+        color = color.green,
+        textcolor = color.white)
